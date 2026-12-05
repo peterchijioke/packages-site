@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-ink-950 font-sans text-zinc-300 antialiased;
+}
+
+::selection {
+  @apply bg-emerald-400/30 text-white;
+}
+
+/* ---------- README / Markdown ---------- */
+.markdown {
+  @apply text-[15px] leading-7 text-zinc-300;
+  overflow-wrap: anywhere;
+}
+.markdown > :first-child {
+  margin-top: 0 !important;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3,
+.markdown h4,
+.markdown h5,
+.markdown h6 {
+  @apply font-semibold tracking-tight text-white;
+  scroll-margin-top: 5rem;
+}
+.markdown h1 {
+  @apply mb-4 mt-10 text-3xl;
+}
+.markdown h2 {
+  @apply mb-4 mt-12 border-b border-white/[0.08] pb-2 text-2xl;
+}
+.markdown h3 {
+  @apply mb-3 mt-8 text-lg;
+}
+.markdown h4 {
+  @apply mb-2 mt-6 text-base;
+}
+.markdown p {
+  @apply my-4;
+}
+.markdown a {
+  @apply text-emerald-300 underline decoration-emerald-300/30 underline-offset-2 hover:decoration-emerald-300;
+}
+.markdown strong {
+  @apply font-semibold text-white;
+}
+.markdown ul,
+.markdown ol {
+  @apply my-4 pl-6;
+}
+.markdown ul {
+  @apply list-disc;
+}
+.markdown ol {
+  @apply list-decimal;
+}
+.markdown li {
+  @apply my-1.5 marker:text-zinc-600;
+}
+.markdown li > ul,
+.markdown li > ol {
+  @apply my-1;
+}
+.markdown blockquote {
+  @apply my-5 border-l-2 border-emerald-400/50 bg-white/[0.02] py-1 pl-4 text-zinc-400;
+}
+.markdown hr {
+  @apply my-10 border-white/[0.08];
+}
+.markdown img {
+  @apply inline-block max-w-full;
+}
+.markdown p > a > img,
+.markdown p > img {
+  @apply mr-1.5;
+}
+.markdown :not(pre) > code {
+  @apply rounded-md border border-white/[0.06] bg-white/[0.06] px-1.5 py-0.5 font-mono text-[0.85em] text-zinc-100;
+}
+.markdown pre {
+  @apply my-5 overflow-x-auto rounded-xl border border-white/[0.08] bg-ink-900 p-4 font-mono text-[13px] leading-6;
+}
+.markdown pre code {
+  @apply bg-transparent p-0 text-zinc-200;
+}
+.markdown .table-wrap {
+  @apply my-6 overflow-x-auto rounded-xl border border-white/[0.08];
+}
+.markdown table {
+  @apply w-full border-collapse text-sm;
+}
+.markdown th {
+  @apply bg-white/[0.03] px-4 py-2.5 text-left font-semibold text-white;
+}
+.markdown td {
+  @apply border-t border-white/[0.06] px-4 py-2.5 align-top;
+}
+.markdown input[type='checkbox'] {
+  @apply mr-2 accent-emerald-400;
+}
+
+/* ---------- Syntax highlighting (highlight.js classes) ---------- */
+.hljs-comment,
+.hljs-quote {
+  @apply italic text-zinc-500;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-meta .hljs-keyword,
+.hljs-doctag {
+  @apply text-pink-400;
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-meta .hljs-string {
+  @apply text-emerald-300;
+}
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet {
+  @apply text-amber-300;
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-section {
+  @apply text-sky-300;
+}
+.hljs-title.class_,
+.hljs-type,
+.hljs-built_in {
+  @apply text-violet-300;
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-property {
+  @apply text-cyan-300;
+}
+.hljs-name,
+.hljs-tag,
+.hljs-selector-class,
+.hljs-selector-id {
+  @apply text-rose-300;
+}
+.hljs-params {
+  @apply text-zinc-200;
+}
+.hljs-meta {
+  @apply text-zinc-400;
+}
+.hljs-deletion {
+  @apply text-red-400;
+}
+.hljs-emphasis {
+  @apply italic;
+}
+.hljs-strong {
+  @apply font-bold;
+}
