@@ -21,9 +21,13 @@ export function CopyButton({ text, className = '' }: { text: string; className?:
       type="button"
       onClick={copy}
       aria-label={copied ? 'Copied' : 'Copy to clipboard'}
-      className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-400 transition hover:bg-white/10 hover:text-white ${className}`}
+      className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-zinc-500 transition hover:bg-zinc-200/70 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white ${className}`}
     >
-      {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
+      {copied ? (
+        <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+      ) : (
+        <Copy className="h-4 w-4" />
+      )}
     </button>
   );
 }

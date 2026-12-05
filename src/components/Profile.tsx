@@ -23,7 +23,7 @@ export function Avatar({ size = 96 }: { size?: number }) {
       alt={profile.name}
       width={size}
       height={size}
-      className="rounded-full border border-white/10 bg-ink-800 object-cover"
+      className="rounded-full border border-zinc-200 bg-zinc-100 object-cover dark:border-white/10 dark:bg-ink-800"
       style={{ width: size, height: size }}
     />
   );
@@ -31,13 +31,15 @@ export function Avatar({ size = 96 }: { size?: number }) {
 
 export function ProfileCard({ packageCount }: { packageCount: number }) {
   return (
-    <section className="rounded-2xl border border-white/[0.08] bg-gradient-to-br from-ink-850 to-ink-900 p-6 md:p-8">
+    <section className="rounded-2xl border border-zinc-200 bg-gradient-to-br from-zinc-50 to-white p-6 shadow-sm dark:border-white/[0.08] dark:from-ink-850 dark:to-ink-900 dark:shadow-none md:p-8">
       <div className="flex flex-col gap-6 md:flex-row md:items-center">
         <Avatar size={88} />
         <div className="flex-1">
-          <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">Author</p>
-          <h2 className="mt-1 text-2xl font-semibold text-white">{profile.name}</h2>
-          <p className="text-sm text-zinc-400">
+          <p className="text-xs font-medium uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            Author
+          </p>
+          <h2 className="mt-1 text-2xl font-semibold text-zinc-950 dark:text-white">{profile.name}</h2>
+          <p className="text-sm text-zinc-600 dark:text-zinc-400">
             @{profile.handle} · {profile.role}
             {profile.location && (
               <span className="ml-2 inline-flex items-center gap-1">
@@ -45,7 +47,9 @@ export function ProfileCard({ packageCount }: { packageCount: number }) {
               </span>
             )}
           </p>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300">{profile.bio}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+            {profile.bio}
+          </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {profileLinks().map(({ label, href, Icon }) => (
               <a
@@ -53,20 +57,20 @@ export function ProfileCard({ packageCount }: { packageCount: number }) {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs text-zinc-300 transition hover:border-white/20 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-1.5 text-xs text-zinc-700 transition hover:border-zinc-300 hover:text-zinc-950 dark:border-white/10 dark:bg-white/[0.03] dark:text-zinc-300 dark:hover:border-white/20 dark:hover:text-white"
               >
                 <Icon className="h-3.5 w-3.5" /> {label}
               </a>
             ))}
             <Link
               href="/about"
-              className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs text-emerald-300 hover:text-emerald-200"
+              className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs text-emerald-700 hover:text-emerald-600 dark:text-emerald-300 dark:hover:text-emerald-200"
             >
               Full profile →
             </Link>
           </div>
         </div>
-        <div className="flex gap-6 border-t border-white/[0.06] pt-4 md:flex-col md:gap-3 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+        <div className="flex gap-6 border-t border-zinc-200 pt-4 dark:border-white/[0.06] md:flex-col md:gap-3 md:border-l md:border-t-0 md:pl-8 md:pt-0">
           <Stat value={packageCount} label="Projects" />
           <Stat value="MIT" label="License" />
         </div>
@@ -78,7 +82,7 @@ export function ProfileCard({ packageCount }: { packageCount: number }) {
 function Stat({ value, label }: { value: string | number; label: string }) {
   return (
     <div>
-      <div className="text-xl font-semibold text-white">{value}</div>
+      <div className="text-xl font-semibold text-zinc-950 dark:text-white">{value}</div>
       <div className="text-xs text-zinc-500">{label}</div>
     </div>
   );

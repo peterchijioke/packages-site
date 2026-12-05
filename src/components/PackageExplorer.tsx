@@ -28,7 +28,9 @@ export function PackageExplorer({
 
   const chip = (active: boolean) =>
     `rounded-full px-3 py-1 text-xs font-medium transition ${
-      active ? 'bg-white text-ink-950' : 'bg-white/5 text-zinc-400 hover:bg-white/10 hover:text-white'
+      active
+        ? 'bg-zinc-950 text-white dark:bg-white dark:text-ink-950'
+        : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200 hover:text-zinc-950 dark:bg-white/5 dark:text-zinc-400 dark:hover:bg-white/10 dark:hover:text-white'
     }`;
 
   return (
@@ -36,19 +38,19 @@ export function PackageExplorer({
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <label className="relative block w-full md:max-w-sm">
           <span className="sr-only">Search packages</span>
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400 dark:text-zinc-500" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search packages, keywords…"
-            className="h-10 w-full rounded-lg border border-white/10 bg-ink-850 pl-9 pr-9 text-sm text-white placeholder:text-zinc-500 focus:border-emerald-400/50 focus:outline-none focus:ring-2 focus:ring-emerald-400/20"
+            className="h-10 w-full rounded-lg border border-zinc-200 bg-white pl-9 pr-9 text-sm text-zinc-950 placeholder:text-zinc-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-white/10 dark:bg-ink-850 dark:text-white dark:placeholder:text-zinc-500 dark:focus:border-emerald-400/50 dark:focus:ring-emerald-400/20"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="Clear search"
-              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-zinc-500 hover:text-white"
+              className="absolute right-2 top-1/2 -translate-y-1/2 rounded p-1 text-zinc-400 hover:text-zinc-900 dark:text-zinc-500 dark:hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -82,7 +84,7 @@ export function PackageExplorer({
           ))}
         </div>
       ) : (
-        <div className="mt-3 rounded-xl border border-dashed border-white/10 p-10 text-center text-sm text-zinc-500">
+        <div className="mt-3 rounded-xl border border-dashed border-zinc-200 p-10 text-center text-sm text-zinc-500 dark:border-white/10">
           No packages match your filters.
         </div>
       )}
