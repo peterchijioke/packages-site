@@ -44,21 +44,30 @@ export default async function PackagePage({ params }: { params: Promise<Params> 
   return (
     <div className="mx-auto max-w-7xl px-4 md:px-6">
       {/* Header */}
-      <div className="border-b border-white/[0.06] pb-8 pt-10">
-        <Link href="/#packages" className="inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-300">
+      <div className="border-b border-zinc-200 pb-8 pt-10 dark:border-white/[0.06]">
+        <Link
+          href="/#packages"
+          className="inline-flex items-center gap-1.5 text-xs text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-300"
+        >
           <ArrowLeft className="h-3.5 w-3.5" /> All packages
         </Link>
         <div className="mt-5 flex flex-wrap items-center gap-3">
-          <h1 className="break-all font-mono text-2xl font-semibold text-white md:text-3xl">{pkg.name}</h1>
-          <span className="rounded-md bg-emerald-400/10 px-2 py-0.5 font-mono text-xs text-emerald-300 ring-1 ring-inset ring-emerald-400/20">
+          <h1 className="break-all font-mono text-2xl font-semibold text-zinc-950 dark:text-white md:text-3xl">
+            {pkg.name}
+          </h1>
+          <span className="rounded-md bg-emerald-50 px-2 py-0.5 font-mono text-xs text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">
             {formatVersion(pkg.version)}
           </span>
           <CategoryBadge category={pkg.category} />
           {pkg.family && (
-            <span className="rounded-full bg-white/5 px-2 py-0.5 text-[11px] text-zinc-400">{pkg.family} family</span>
+            <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] text-zinc-600 dark:bg-white/5 dark:text-zinc-400">
+              {pkg.family} family
+            </span>
           )}
         </div>
-        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-zinc-400">{pkg.description}</p>
+        <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {pkg.description}
+        </p>
         <div className="mt-4 flex flex-wrap items-center gap-4 text-xs text-zinc-500">
           <LanguageList languages={pkg.languages} />
           <span className="inline-flex items-center gap-1.5">
@@ -76,12 +85,12 @@ export default async function PackagePage({ params }: { params: Promise<Params> 
           {toc.length > 0 && (
             <nav className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto pr-2 text-sm">
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">On this page</p>
-              <ul className="space-y-1.5 border-l border-white/[0.06]">
+              <ul className="space-y-1.5 border-l border-zinc-200 dark:border-white/[0.06]">
                 {toc.map((item) => (
                   <li key={item.id}>
                     <a
                       href={`#${item.id}`}
-                      className={`-ml-px block border-l border-transparent py-0.5 text-zinc-500 transition hover:border-zinc-400 hover:text-zinc-200 ${
+                      className={`-ml-px block border-l border-transparent py-0.5 text-zinc-500 transition hover:border-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-200 ${
                         item.depth === 3 ? 'pl-6 text-[13px]' : 'pl-3'
                       }`}
                     >
@@ -102,8 +111,9 @@ export default async function PackagePage({ params }: { params: Promise<Params> 
           {readme ? (
             <Markdown content={readme} repository={pkg.repository} />
           ) : (
-            <p className="rounded-xl border border-dashed border-white/10 p-8 text-sm text-zinc-500">
-              No README yet. Run <code className="font-mono text-zinc-300">npm run sync</code> to import it.
+            <p className="rounded-xl border border-dashed border-zinc-200 p-8 text-sm text-zinc-500 dark:border-white/10">
+              No README yet. Run{' '}
+              <code className="font-mono text-zinc-800 dark:text-zinc-300">npm run sync</code> to import it.
             </p>
           )}
         </article>
@@ -146,18 +156,24 @@ export default async function PackagePage({ params }: { params: Promise<Params> 
           <SidebarSection title="Keywords">
             <div className="flex flex-wrap gap-1.5">
               {pkg.keywords.map((k) => (
-                <span key={k} className="inline-flex items-center gap-1 rounded-md bg-white/[0.04] px-2 py-1 text-xs text-zinc-400">
-                  <Tag className="h-3 w-3 text-zinc-600" /> {k}
+                <span
+                  key={k}
+                  className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-1 text-xs text-zinc-600 dark:bg-white/[0.04] dark:text-zinc-400"
+                >
+                  <Tag className="h-3 w-3 text-zinc-400 dark:text-zinc-600" /> {k}
                 </span>
               ))}
             </div>
           </SidebarSection>
 
           <SidebarSection title="Author">
-            <Link href="/about" className="flex items-center gap-3 rounded-lg p-1 transition hover:bg-white/[0.03]">
+            <Link
+              href="/about"
+              className="flex items-center gap-3 rounded-lg p-1 transition hover:bg-zinc-100 dark:hover:bg-white/[0.03]"
+            >
               <Avatar size={40} />
               <div>
-                <div className="text-sm font-medium text-white">{profile.name}</div>
+                <div className="text-sm font-medium text-zinc-950 dark:text-white">{profile.name}</div>
                 <div className="text-xs text-zinc-500">@{profile.handle}</div>
               </div>
             </Link>
@@ -166,8 +182,8 @@ export default async function PackagePage({ params }: { params: Promise<Params> 
       </div>
 
       {related.length > 0 && (
-        <section className="border-t border-white/[0.06] pt-10">
-          <h2 className="text-lg font-semibold text-white">
+        <section className="border-t border-zinc-200 pt-10 dark:border-white/[0.06]">
+          <h2 className="text-lg font-semibold text-zinc-950 dark:text-white">
             {pkg.family ? `More from the ${pkg.family} family` : 'Related packages'}
           </h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -183,7 +199,7 @@ export default async function PackagePage({ params }: { params: Promise<Params> 
 
 function SidebarSection({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="rounded-xl border border-white/[0.08] bg-ink-900 p-4">
+    <section className="rounded-xl border border-zinc-200 bg-white p-4 dark:border-white/[0.08] dark:bg-ink-900">
       <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-zinc-500">{title}</h2>
       {children}
     </section>
@@ -194,7 +210,7 @@ function Detail({ label, value }: { label: string; value: string }) {
   return (
     <div>
       <dt className="text-xs text-zinc-500">{label}</dt>
-      <dd className="mt-0.5 text-zinc-200">{value}</dd>
+      <dd className="mt-0.5 text-zinc-800 dark:text-zinc-200">{value}</dd>
     </div>
   );
 }
@@ -213,9 +229,9 @@ function SidebarLink({
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-zinc-300 transition hover:bg-white/[0.04] hover:text-white"
+      className="flex items-center gap-2.5 rounded-md px-2 py-1.5 text-sm text-zinc-700 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-300 dark:hover:bg-white/[0.04] dark:hover:text-white"
     >
-      <Icon className="h-4 w-4 text-zinc-500" />
+      <Icon className="h-4 w-4 text-zinc-400 dark:text-zinc-500" />
       <span className="truncate">{label}</span>
     </a>
   );
