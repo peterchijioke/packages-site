@@ -4,13 +4,14 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CallProvider,
   useCall,
+  useCallStats,
   useLocalMedia,
   useMediaDevices,
   useParticipants,
   VideoView,
   AudioView,
 } from '@peterchijioke/callkit-react';
-import type { Participant } from '@peterchijioke/callkit-core';
+import type { Participant, PeerStats } from '@peterchijioke/callkit-core';
 import {
   Activity,
   Check,
@@ -56,6 +57,7 @@ interface HealthStatus {
   state: 'idle' | 'checking' | 'online' | 'offline';
   activeRooms?: number;
   uptimeSeconds?: number;
+  turnStatus?: 'ok' | 'degraded' | 'stun-only';
   message?: string;
 }
 
@@ -96,7 +98,13 @@ function StatePill({ state }: { state: string }) {
   );
 }
 
-function ParticipantTile({ participant }: { participant: Participant }) {
+function ParticipantTile({
+  participant,
+  stats,
+}: {
+  participant: Participant;
+  stats?: PeerStats | null;
+}) {
   const hasVideo = Boolean(participant.videoTrack && participant.videoEnabled);
   const initials = (participant.displayName || participant.id)
     .split(/\s+/)
@@ -104,6 +112,13 @@ function ParticipantTile({ participant }: { participant: Participant }) {
     .join('')
     .slice(0, 2)
     .toUpperCase();
+
+  const qualityStyles: Record<string, string> = {
+    excellent: 'bg-emerald-950/75 text-emerald-200 ring-emerald-400/30',
+    good: 'bg-amber-950/75 text-amber-200 ring-amber-400/30',
+    poor: 'bg-rose-950/75 text-rose-200 ring-rose-400/40',
+    frozen: 'bg-rose-950/85 text-rose-100 ring-rose-400/50',
+  };
 
   return (
     <div className="relative aspect-video overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 shadow-sm dark:border-white/[0.08]">
@@ -137,6 +152,27 @@ function ParticipantTile({ participant }: { participant: Participant }) {
             {participant.connectionState === 'failed'
               ? 'Media blocked by NAT/firewall — configure a TURN server on backend'
               : `Connecting media (${participant.connectionState})…`}
+          </span>
+        </div>
+      )}
+
+      {/* Live quality & relay telemetry pill for connected remote peers */}
+      {!participant.isLocal && participant.connectionState === 'connected' && stats && (
+        <div className="pointer-events-none absolute right-3 top-3">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium ring-1 ring-inset backdrop-blur ${
+              qualityStyles[stats.quality] ?? qualityStyles.excellent
+            }`}
+          >
+            {stats.videoFrozen ? (
+              'Frozen · recovering…'
+            ) : (
+              <>
+                {stats.pathType === 'relay' ? 'TURN' : stats.pathType === 'direct' ? 'Direct' : 'ICE'}
+                {stats.rttMs !== null && ` · ${stats.rttMs}ms`}
+                {stats.packetLossPct !== null && stats.packetLossPct > 0 && ` · ${stats.packetLossPct}% loss`}
+              </>
+            )}
           </span>
         </div>
       )}
@@ -198,6 +234,7 @@ function CallKitInnerRoom({
   initialRoomId,
 }: InnerRoomProps) {
   const { state, roomId, error, join, leave } = useCall();
+  const { getPeerStats } = useCallStats();
   const { audioEnabled, videoEnabled, toggleAudio, toggleVideo } = useLocalMedia();
   const {
     audioInputs,
@@ -239,11 +276,16 @@ function CallKitInnerRoom({
     try {
       const res = await fetch(healthUrl, { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = (await res.json()) as { activeRooms?: number; uptimeSeconds?: number };
+      const data = (await res.json()) as {
+        activeRooms?: number;
+        uptimeSeconds?: number;
+        turn?: { status?: 'ok' | 'degraded' | 'stun-only' };
+      };
       setHealth({
         state: 'online',
         activeRooms: data.activeRooms ?? 0,
         uptimeSeconds: data.uptimeSeconds ?? 0,
+        turnStatus: data.turn?.status,
       });
     } catch (err) {
       setHealth({
@@ -328,6 +370,9 @@ function CallKitInnerRoom({
             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[11px] text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300">
               <Activity className="h-3 w-3" /> online · {health.activeRooms} active room
               {health.activeRooms === 1 ? '' : 's'}
+              {health.turnStatus === 'ok' && ' · TURN'}
+              {health.turnStatus === 'degraded' && ' · TURN degraded'}
+              {health.turnStatus === 'stun-only' && ' · STUN only'}
             </span>
           )}
           {health.state === 'checking' && (
@@ -537,7 +582,7 @@ function CallKitInnerRoom({
           {/* Video Grid */}
           <div className={`grid gap-4 ${gridClass}`}>
             {participants.map((p) => (
-              <ParticipantTile key={p.id} participant={p} />
+              <ParticipantTile key={p.id} participant={p} stats={p.isLocal ? null : getPeerStats(p.id)} />
             ))}
           </div>
 

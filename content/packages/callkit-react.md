@@ -153,6 +153,10 @@ Subscribes reactively to participant joins, leaves, stream updates, and mute sta
 - `useParticipants()` returns `{ participants, localParticipant, remoteParticipants }`.
 - `useParticipant(peerId)` returns `Participant | null`.
 
+#### `useCallStats()`
+Subscribes to live per-peer WebRTC quality & relay telemetry (`pathType`: `'direct' | 'relay'`, `rttMs`, `packetLossPct`, `jitterMs`, `inboundBitrateKbps`, `videoFrozen`, `quality`).
+- Returns: `{ statsByPeer, getPeerStats(peerId) }`.
+
 #### `useCallClient()` & `useRequiredCallClient()`
 Accesses the underlying `CallClient` instance directly (`useCallClient()` returns `null` during SSR; `useRequiredCallClient()` throws if called outside `<CallProvider>`).
 

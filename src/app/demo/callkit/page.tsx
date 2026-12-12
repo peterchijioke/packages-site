@@ -31,7 +31,7 @@ export default async function CallKitDemoPage({
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-600/20 dark:bg-emerald-400/10 dark:text-emerald-300 dark:ring-emerald-400/20">
             <Radio className="h-3 w-3" /> Live WebRTC Playground
           </span>
-          <span className="font-mono text-xs text-zinc-500">v0.1.2</span>
+          <span className="font-mono text-xs text-zinc-500">v0.2.0</span>
         </div>
         <h1 className="mt-3 text-2xl font-semibold tracking-tight text-zinc-950 dark:text-white md:text-3xl">
           CallKit Interactive Demo

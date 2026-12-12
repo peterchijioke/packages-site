@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@peterchijioke/callkit-core':
-        specifier: ^0.1.1
-        version: 0.1.1
+        specifier: ^0.2.0
+        version: 0.2.0
       '@peterchijioke/callkit-react':
-        specifier: ^0.1.1
-        version: 0.1.1(@peterchijioke/callkit-core@0.1.1)(react@19.3.1)
+        specifier: ^0.2.0
+        version: 0.2.0(@peterchijioke/callkit-core@0.2.0)(react@19.3.1)
       lucide-react:
         specifier: ^0.475.0
         version: 0.475.0(react@19.3.1)
@@ -292,13 +292,13 @@ packages:
     resolution: {integrity: sha512-oGB+UxlgWcgQkgwo8GcEGwemoTFt3FIO9ababBmaGwXIoBKZ+GTy0pP185beGg7Llih/NSHSV2XAs1lnznocSg==}
     engines: {node: '>= 8'}
 
-  '@peterchijioke/callkit-core@0.1.1':
-    resolution: {integrity: sha512-aFF7gqVa/GwRyyb60uzf79F1CdhUYCGT3+gYeEJ2YufCGtNtV7+ZKlWjUcB+IJ1CKSlVrVDq8+zTsnDGoN7k4g==}
+  '@peterchijioke/callkit-core@0.2.0':
+    resolution: {integrity: sha512-KROYPP3c/zXthWuimkxTa3N3C7vkbXskzbD2maKacPWhPKSQrSyW2tD+0wzuoZtWA37Vi5BaqZ5XLzYcw6bfTQ==}
 
-  '@peterchijioke/callkit-react@0.1.1':
-    resolution: {integrity: sha512-VngKcVNZKmsBbeDN+sLA7Cghy8+QYMhZ24EkqIbQ8TiI33vSYo0aAkwZOGQj4L/Fndvab74fhXQXKRAxVYJTzw==}
+  '@peterchijioke/callkit-react@0.2.0':
+    resolution: {integrity: sha512-XK+B9zJ+bwEWvrm9g56h05tjKslQcoNLvhnnYdinT1CigDgpe3/kt0yCdqDPd6jePA+BXOpE3MRiUOOewdwybw==}
     peerDependencies:
-      '@peterchijioke/callkit-core': ^0.1.0
+      '@peterchijioke/callkit-core': ^0.2.0
       react: '>=18.0.0'
 
   '@swc/helpers@0.5.15':
@@ -1215,11 +1215,11 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@peterchijioke/callkit-core@0.1.1': {}
+  '@peterchijioke/callkit-core@0.2.0': {}
 
-  '@peterchijioke/callkit-react@0.1.1(@peterchijioke/callkit-core@0.1.1)(react@19.3.1)':
+  '@peterchijioke/callkit-react@0.2.0(@peterchijioke/callkit-core@0.2.0)(react@19.3.1)':
     dependencies:
-      '@peterchijioke/callkit-core': 0.1.1
+      '@peterchijioke/callkit-core': 0.2.0
       react: 19.3.1
 
   '@swc/helpers@0.5.15':
