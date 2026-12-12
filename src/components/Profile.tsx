@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Globe, Linkedin, Mail, MapPin, Twitter } from 'lucide-react';
+import { Download, Globe, Linkedin, Mail, MapPin, Twitter } from 'lucide-react';
 import { profile } from '@/data/profile';
 import { GithubIcon, NpmIcon } from './icons';
 
@@ -48,7 +48,7 @@ export function ProfileCard({ packageCount }: { packageCount: number }) {
             )}
           </p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
-            {profile.bio}
+            {profile.shortBio}
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             {profileLinks().map(({ label, href, Icon }) => (
@@ -62,6 +62,15 @@ export function ProfileCard({ packageCount }: { packageCount: number }) {
                 <Icon className="h-3.5 w-3.5" /> {label}
               </a>
             ))}
+            {profile.resumeUrl && (
+              <a
+                href={profile.resumeUrl}
+                download={profile.resumeFileName}
+                className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-50 px-3 py-1.5 text-xs font-medium text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-400/25 dark:bg-emerald-400/10 dark:text-emerald-300 dark:hover:bg-emerald-400/15"
+              >
+                <Download className="h-3.5 w-3.5" /> Download CV
+              </a>
+            )}
             <Link
               href="/about"
               className="inline-flex items-center rounded-lg px-3 py-1.5 text-xs text-emerald-700 hover:text-emerald-600 dark:text-emerald-300 dark:hover:text-emerald-200"

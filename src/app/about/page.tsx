@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Download } from 'lucide-react';
 import { categories, packages } from '@/data/packages';
 import { profile } from '@/data/profile';
 import { Avatar, profileLinks } from '@/components/Profile';
@@ -33,6 +34,15 @@ export default function AboutPage() {
                 <Icon className="h-4 w-4" /> {label}
               </a>
             ))}
+            {profile.resumeUrl && (
+              <a
+                href={profile.resumeUrl}
+                download={profile.resumeFileName}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-3.5 py-1.5 text-sm font-medium text-white transition hover:bg-zinc-800 dark:bg-white dark:text-ink-950 dark:hover:bg-zinc-200"
+              >
+                <Download className="h-4 w-4" /> Download CV
+              </a>
+            )}
           </div>
         </div>
       </section>
