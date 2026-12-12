@@ -126,7 +126,7 @@ export const packages: PackageInfo[] = [
   {
     slug: 'callkit-core',
     name: '@peterchijioke/callkit-core',
-    version: '0.1.0',
+    version: '0.1.1',
     tagline: 'Framework-agnostic, SFU-ready WebRTC call engine.',
     description:
       'Framework-agnostic, SFU-ready WebRTC audio and video call engine with transport-agnostic signaling, pluggable media transports, and full audio/video device controls.',
@@ -147,7 +147,7 @@ export const packages: PackageInfo[] = [
   {
     slug: 'callkit-server',
     name: '@peterchijioke/callkit-server',
-    version: '0.1.0',
+    version: '0.1.1',
     tagline: 'WebRTC signaling & room server with SFU hooks.',
     description:
       'Standalone Node.js WebRTC signaling and room management backend with WebSocket support, auth hooks, dynamic ICE/TURN provisioning, rate limiting, and SFU orchestration hooks.',
@@ -168,7 +168,7 @@ export const packages: PackageInfo[] = [
   {
     slug: 'callkit-react',
     name: '@peterchijioke/callkit-react',
-    version: '0.1.0',
+    version: '0.1.1',
     tagline: 'React & Next.js hooks and components for CallKit.',
     description:
       'SSR-safe React and Next.js App Router hooks (useCall, useLocalMedia, useMediaDevices, useParticipants) and headless <VideoView> / <AudioView> components for CallKit.',
@@ -189,7 +189,7 @@ export const packages: PackageInfo[] = [
   {
     slug: 'callkit-react-native',
     name: '@peterchijioke/callkit-react-native',
-    version: '0.1.0',
+    version: '0.1.1',
     tagline: 'React Native adapter, hooks, and video view for CallKit.',
     description:
       'React Native adapter for react-native-webrtc with hooks, front/back camera flipping, speakerphone routing, and a <NativeVideoView> wrapper for CallKit.',

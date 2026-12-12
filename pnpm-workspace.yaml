@@ -1,0 +1,3 @@
+minimumReleaseAgeExclude:
+  - '@peterchijioke/callkit-core@0.1.1'
+  - '@peterchijioke/callkit-react@0.1.1'

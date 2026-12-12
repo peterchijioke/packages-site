@@ -23,6 +23,12 @@ export function SiteHeader() {
             Packages
           </Link>
           <Link
+            href="/demo/callkit"
+            className="rounded-md px-3 py-1.5 font-medium text-emerald-700 hover:text-emerald-800 dark:text-emerald-400 dark:hover:text-emerald-300"
+          >
+            Live Demo
+          </Link>
+          <Link
             href="/about"
             className="rounded-md px-3 py-1.5 text-zinc-600 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
           >

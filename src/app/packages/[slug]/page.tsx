@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, BookOpen, Scale, Tag } from 'lucide-react';
+import { ArrowLeft, BookOpen, Radio, Scale, Tag } from 'lucide-react';
 import { getPackage, getRelated, packages } from '@/data/packages';
 import { profile } from '@/data/profile';
 import { extractToc, getReadme } from '@/lib/readme';
@@ -63,6 +63,14 @@ export default async function PackagePage({ params }: { params: Promise<Params> 
             <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] text-zinc-600 dark:bg-white/5 dark:text-zinc-400">
               {pkg.family} family
             </span>
+          )}
+          {pkg.family === 'CallKit' && (
+            <Link
+              href="/demo/callkit"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-1 text-xs font-medium text-white shadow-sm transition hover:bg-emerald-500"
+            >
+              <Radio className="h-3.5 w-3.5" /> Try Live Demo
+            </Link>
           )}
         </div>
         <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-zinc-600 dark:text-zinc-400">
