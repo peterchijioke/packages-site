@@ -29,7 +29,7 @@ import {
 } from 'lucide-react';
 
 const DEFAULT_SIGNALING_URL =
-  process.env.NEXT_PUBLIC_CALLKIT_SIGNALING_URL || 'ws://localhost:8080/ws';
+  process.env.NEXT_PUBLIC_CALLKIT_SIGNALING_URL || 'wss://callkit-backend.onrender.com/ws';
 
 type JoinMode = 'video' | 'audio' | 'listen';
 
@@ -369,7 +369,7 @@ function CallKitInnerRoom({
           </div>
           <p className="mt-2 text-xs text-zinc-500">
             Default comes from <code className="font-mono">NEXT_PUBLIC_CALLKIT_SIGNALING_URL</code>{' '}
-            (falls back to <code className="font-mono">ws://localhost:8080/ws</code>).
+            (defaults to <code className="font-mono">wss://callkit-backend.onrender.com/ws</code>).
           </p>
         </div>
       )}
