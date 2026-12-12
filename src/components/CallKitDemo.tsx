@@ -110,6 +110,7 @@ function ParticipantTile({ participant }: { participant: Participant }) {
       {hasVideo ? (
         <VideoView
           participant={participant}
+          muted
           className="h-full w-full object-cover"
         />
       ) : (
@@ -119,6 +120,23 @@ function ParticipantTile({ participant }: { participant: Participant }) {
           </div>
           <span className="text-xs text-zinc-400">
             {participant.videoTrack ? 'Camera off' : 'Audio / Listen only'}
+          </span>
+        </div>
+      )}
+
+      {/* Peer connection status overlay when ICE hasn't connected yet */}
+      {!participant.isLocal && participant.connectionState !== 'connected' && (
+        <div className="pointer-events-none absolute inset-x-3 top-3 flex justify-center">
+          <span
+            className={`rounded-full px-3 py-1 text-[11px] font-medium backdrop-blur ${
+              participant.connectionState === 'failed'
+                ? 'bg-rose-950/80 text-rose-200 ring-1 ring-rose-500/40'
+                : 'bg-black/70 text-amber-200 ring-1 ring-amber-400/30'
+            }`}
+          >
+            {participant.connectionState === 'failed'
+              ? 'Media blocked by NAT/firewall — configure a TURN server on backend'
+              : `Connecting media (${participant.connectionState})…`}
           </span>
         </div>
       )}
